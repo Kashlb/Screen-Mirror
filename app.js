@@ -97,10 +97,17 @@ document.querySelector("#connect").addEventListener("click", () => {
   ipadStatus.textContent = "Looking for your Mac…";
   peer = new Peer();
   peer.on("open", () => {
-    const call = peer.call("screenmirror-" + pin, new MediaStream());
+    const canvas = document.createElement("canvas");
+    canvas.width = 2; canvas.height = 2;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#000"; context.fillRect(0, 0, 2, 2);
+    const placeholderStream = canvas.captureStream(1);
+    const call = peer.call("screenmirror-" + pin, placeholderStream);
     if (!call) { ipadStatus.textContent = "Could not start the connection. Check the PIN and try again."; return; }
     activeCall = call;
+    call.on("close", () => placeholderStream.getTracks().forEach(track => track.stop()));
     call.on("stream", stream => {
+      placeholderStream.getTracks().forEach(track => track.stop());
       remoteVideo.srcObject = stream;
       viewerWrap.hidden = false;
       ipadStatus.textContent = "Connected! Your Mac screen is showing below.";

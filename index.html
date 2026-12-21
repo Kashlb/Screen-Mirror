@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>Screen Mirror</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Screen Mirror home"><span class="brand-mark">S</span> Screen Mirror</a>
+      <span class="version">EARLY ACCESS</span>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">YOUR WORKSPACE, EXPANDED</p>
+      <h1>Make room<br><span>for more.</span></h1>
+      <p class="intro">Use your iPad as an extra display for your Mac. Connect privately with a PIN.</p>
+    </section>
+    <section class="connect-card" aria-labelledby="connect-title">
+      <div class="tabs" role="tablist" aria-label="Choose this device">
+        <button class="tab active" id="ipad-tab" role="tab" aria-selected="true" data-mode="ipad">I'm on iPad</button>
+        <button class="tab" id="mac-tab" role="tab" aria-selected="false" data-mode="mac">I'm on Mac</button>
+      </div>
+      <div id="ipad-panel" class="panel">
+        <div class="device-icon">▣</div>
+        <h2 id="connect-title">Connect to your Mac</h2>
+        <p class="muted">Enter the 6-digit PIN shown in the Screen Mirror Mac companion.</p>
+        <label for="pin">Mac connection PIN</label>
+        <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000 000" aria-describedby="pin-help">
+        <p id="pin-help" class="hint">The PIN is created by the Mac companion app.</p>
+        <button id="connect" class="primary">Connect iPad</button>
+        <p id="status" class="status" role="status">Waiting for the Mac companion to be set up.</p>
+      </div>
+      <div id="mac-panel" class="panel" hidden>
+        <div class="device-icon">▱</div>
+        <h2>Set up your Mac</h2>
+        <p class="muted">The Mac companion will create a secure pairing PIN and configure the extra display.</p>
+        <div class="pin-preview"><span>YOUR PIN</span><strong>— — — — — —</strong></div>
+        <p class="hint">Mac companion not connected. This website alone cannot create a true extended macOS display.</p>
+        <button class="primary" id="mac-info">How Mac setup works</button>
+      </div>
+    </section>
+    <footer>Private pairing · Same Wi-Fi network recommended</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

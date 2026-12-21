@@ -1,26 +1,25 @@
 # Screen Mirror
 
-A starter interface for pairing an iPad with a Mac so the iPad can become an additional display.
+A browser-based Mac-to-iPad screen mirroring experiment.
 
-## Current status
+## How to try it
 
-This commit adds the responsive pairing interface only. It is **not yet a working screen-mirroring system**: the PIN field does not connect devices or transmit video.
+1. Publish this repository with GitHub Pages (Settings → Pages → Deploy from a branch → main → /(root)).
+2. Open the published HTTPS page on the Mac in a browser that supports `getDisplayMedia()`.
+3. Choose **I'm on Mac**, select **Start screen sharing**, and approve the browser's screen-sharing prompt.
+4. Wait for the six-digit PIN to appear.
+5. Open the same HTTPS page on the iPad, choose **I'm on iPad**, enter the PIN, and tap Connect.
 
-## Why a Mac companion is required
+Both devices need internet access. The page uses PeerJS's public signaling service to establish a WebRTC connection; the actual media stream is sent peer-to-peer when network conditions allow. The public signaling service may be unavailable or restricted on school networks.
 
-A normal website cannot create a true extended macOS desktop. Screen Mirror needs a native macOS companion to request the required display capabilities, obtain the user's permission, and stream the selected display to the iPad. A signaling service is also needed to securely pair the devices and establish a WebRTC connection.
+## Important limitations
 
-## Planned architecture
+- This is **screen mirroring**, not a true extended desktop.
+- The Mac browser must support screen capture and the school must allow the browser's screen-sharing permission. A website cannot bypass school restrictions.
+- iPad Safari must support WebRTC video playback.
+- This prototype uses a public PeerJS signaling service and a short PIN. Use it only for a test on a trusted network; do not share sensitive screens. A production version needs stronger pairing, rate limiting, and a controlled signaling service.
+- If a school network blocks PeerJS or WebRTC, the connection will fail even if the page loads.
 
-- **iPad:** browser-based receiver interface, with full-screen video playback.
-- **Mac:** native companion app for virtual-display setup and screen streaming.
-- **Pairing:** short-lived six-digit PIN, with explicit approval on the Mac.
-- **Transport:** encrypted WebRTC media connection; signaling service used only to establish the connection.
+## Privacy
 
-## Run the current interface
-
-Enable GitHub Pages for this repository using the `main` branch and root folder, then open the published site on the iPad or Mac.
-
-## Privacy and permissions
-
-Screen sharing should start only after the Mac user explicitly approves it. Never enter a PIN on a page you do not trust.
+Screen capture begins only after the Mac user presses the button and approves the browser prompt. Stop sharing in the page or browser when finished. No screen recording is intentionally stored by this site.

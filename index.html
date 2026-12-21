@@ -4,23 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131b">
-  <title>Screen Mirror</title>
+  <title>Screen Mirror · Extended Display</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
   <main class="shell">
-    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">S</span> Screen Mirror</a><span class="version">BROWSER MIRROR</span></header>
-    <section class="hero"><p class="eyebrow">MAC TO IPAD · WIRELESS</p><h1>Your screen,<br><span>on iPad.</span></h1><p class="intro">Share your Mac screen with your iPad using a temporary PIN. Both devices need an internet connection.</p></section>
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">S</span> Screen Mirror</a><span class="version">EXTENDED DISPLAY MODE</span></header>
+    <section class="hero"><p class="eyebrow">MAC TO IPAD · WIRELESS</p><h1>Another screen.<br><span>More room.</span></h1><p class="intro">Use a virtual display on your Mac, then send that separate desktop to your iPad. Your Mac's built-in screen can stay on a different workspace.</p></section>
     <section class="connect-card">
       <div class="tabs" role="tablist" aria-label="Choose device">
         <button class="tab active" role="tab" aria-selected="true" data-mode="mac">I'm on Mac</button>
         <button class="tab" role="tab" aria-selected="false" data-mode="ipad">I'm on iPad</button>
       </div>
       <section id="mac-panel" class="panel">
-        <div class="device-icon">▱</div><h2>Share this Mac screen</h2>
-        <p class="muted">Start sharing, then enter the PIN on your iPad. Your browser will ask which screen or window to share.</p>
-        <button id="start-share" class="primary">Start screen sharing</button>
+        <div class="device-icon">▱</div><h2>Set up your extra desktop</h2>
+        <p class="muted">This site cannot create a macOS display by itself. First create and connect a virtual screen with BetterDisplay.</p>
+        <a class="primary setup-link" href="https://betterdisplay.pro/guide/interface-reference/settings/displays/overview/create-virtual-screen/" target="_blank" rel="noopener">Open virtual-screen setup guide ↗</a>
+        <ol class="setup-steps">
+          <li>Install BetterDisplay on your Mac from its <a href="https://betterdisplay.pro/" target="_blank" rel="noopener">official website</a>.</li>
+          <li>Open <strong>Settings → Displays → Overview → Create New Virtual Screen</strong>.</li>
+          <li>Choose a pre-configured preset (an iPad-shaped preset is available), create it, and connect the virtual screen.</li>
+          <li>Return here and press Start. In the browser's screen picker, choose the <strong>virtual display</strong>, not your built-in Mac screen.</li>
+          <li>Move windows onto the virtual desktop using macOS display arrangement and enter the PIN on your iPad.</li>
+        </ol>
+        <p class="hint">The iPad shows the extra desktop as a video display. This prototype does not send iPad touch or keyboard input back to the Mac; use your Mac's keyboard and pointer to control apps.</p>
+        <button id="start-share" class="primary">Start sharing virtual display</button>
         <div id="mac-pin-area" class="pin-preview" hidden><span>ENTER THIS PIN ON YOUR IPAD</span><strong id="mac-pin">— — — — — —</strong></div>
         <p id="mac-status" class="status" role="status">Not sharing yet.</p>
         <button id="stop-share" class="secondary" disabled>Stop sharing</button>
@@ -28,14 +37,14 @@
       </section>
       <section id="ipad-panel" class="panel" hidden>
         <div class="device-icon">▣</div><h2>Connect to your Mac</h2>
-        <p class="muted">Enter the temporary six-digit PIN shown on the Mac.</p>
+        <p class="muted">Enter the temporary six-digit PIN shown on the Mac after it starts sharing the virtual display.</p>
         <label for="pin">Mac connection PIN</label><input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
         <button id="connect" class="primary">Connect</button>
         <p id="ipad-status" class="status" role="status">Waiting for a PIN.</p>
         <div id="viewer-wrap" class="viewer-wrap" hidden><video id="remote-video" autoplay playsinline controls></video><button id="fullscreen" class="secondary">Full screen</button></div>
       </section>
     </section>
-    <footer>Screen sharing starts only when you approve it in your browser.</footer>
+    <footer>Screen sharing starts only when you approve it in your browser. Keep both devices on a trusted network.</footer>
   </main>
   <script src="app.js"></script>
 </body>
